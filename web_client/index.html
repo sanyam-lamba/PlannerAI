@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PlannerAI - Simulated Call</title>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+<style>
+  body { font-family: -apple-system, sans-serif; max-width: 480px; margin: 60px auto; text-align: center; color: #222; }
+  #status { font-size: 1.1em; margin: 20px 0; padding: 12px; border-radius: 8px; background: #f0f0f0; }
+  #status.connected { background: #d4f4dd; color: #1a7a34; }
+  #status.error { background: #fbdcdc; color: #a11; }
+  #status.ended { background: #fff3cd; color: #856404; font-weight: bold; }
+  button { font-size: 1em; padding: 10px 24px; border-radius: 8px; border: none; background: #305496; color: white; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #log { text-align: left; font-size: 0.85em; color: #555; margin-top: 24px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <h2>PlannerAI Simulated Call</h2>
+  <p>Role-play as the lead. Allow microphone access when prompted.</p>
+  <p style="font-size:0.8em;color:#888;">Each call has its own link. When this call ends, come back to the
+  terminal running the orchestrator and open the <strong>new</strong> URL it prints for the next lead,
+  this tab won't automatically move on.</p>
+  <div id="status">Not connected</div>
+  <button id="joinBtn">Join Call</button>
+  <div id="log"></div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const room = params.get("room");
+  const token = params.get("token");
+  const serverUrl = params.get("server") || "ws://localhost:7880";
+
+  const statusEl = document.getElementById("status");
+  const logEl = document.getElementById("log");
+  const joinBtn = document.getElementById("joinBtn");
+
+  function log(msg) {
+    logEl.textContent += msg + "\n";
+    console.log(msg);
+  }
+
+  function setStatus(text, cls) {
+    statusEl.textContent = text;
+    statusEl.className = cls || "";
+  }
+
+  if (!room || !token) {
+    setStatus("Missing room or token in URL", "error");
+    joinBtn.disabled = true;
+  }
+
+  joinBtn.addEventListener("click", async () => {
+    joinBtn.disabled = true;
+    setStatus("Connecting...");
+    try {
+      const lkRoom = new LivekitClient.Room();
+
+      lkRoom.on(LivekitClient.RoomEvent.TrackSubscribed, (track) => {
+        if (track.kind === "audio") {
+          const el = track.attach();
+          document.body.appendChild(el);
+          log("Playing agent audio track");
+        }
+      });
+
+      // The room itself can stay open with just you in it after the
+      // agent leaves, so RoomEvent.Disconnected (which only fires when
+      // YOUR connection drops) never fires on its own. This is what
+      // actually signals "the call is over": the other participant
+      // (Aanya) has left. Without this, the page just silently stops
+      // responding with no visible sign anything happened.
+      lkRoom.on(LivekitClient.RoomEvent.ParticipantDisconnected, (participant) => {
+        setStatus("Call ended - Aanya hung up. Open the next URL from the orchestrator for the next lead.", "ended");
+        log("Agent (" + participant.identity + ") left the room");
+        lkRoom.disconnect();
+        joinBtn.disabled = true;
+        joinBtn.textContent = "Call finished";
+      });
+
+      lkRoom.on(LivekitClient.RoomEvent.Disconnected, () => {
+        if (statusEl.className !== "ended") {
+          setStatus("Disconnected", "");
+        }
+        log("Disconnected from room");
+      });
+
+      await lkRoom.connect(serverUrl, token);
+      log("Connected to room: " + room);
+
+      // Explicit constraints rather than relying on browser defaults:
+      // testing showed Aanya's own voice leaking back through the mic
+      // as echo (confirmed server-side: an attenuated copy of her
+      // audio transcribes back as her exact sentence), which both cuts
+      // her off mid-reply and feeds garbage into the conversation.
+      // This helps but doesn't fully solve it on laptop speakers,
+      // headphones remove the echo path entirely.
+      await lkRoom.localParticipant.setMicrophoneEnabled(true, {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      });
+      log("Microphone enabled and published (echo cancellation on)");
+
+      setStatus("Connected - talk naturally", "connected");
+    } catch (err) {
+      setStatus("Connection failed: " + err.message, "error");
+      log("Error: " + err);
+      joinBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "category": "Pricing",
+    "question": "How much does PlannerAI cost?",
+    "answer": "Essentials is free and lets you browse our vendor network and use the AI planning assistant on your own. Signature is a one-time Rs. 25,000 package that includes a dedicated concierge coordinating up to 6 vendor categories. Bespoke is custom-priced for large or destination weddings that need full white-glove planning."
+  },
+  {
+    "category": "Pricing",
+    "question": "Is there a free option?",
+    "answer": "Yes, Essentials is completely free. You get access to our vetted vendor marketplace and the AI assistant with no package fee."
+  },
+  {
+    "category": "Vendors",
+    "question": "How are your vendors vetted?",
+    "answer": "Every vendor goes through a background check and a portfolio review, and we track ratings from past couples before recommending them, so you're not gambling on someone you found on Instagram."
+  },
+  {
+    "category": "Vendors",
+    "question": "Can we pick our own vendors, or does PlannerAI assign them?",
+    "answer": "You always choose. We give you a shortlist matched to your budget, city, and style, and your concierge negotiates on your behalf, but the final pick is always yours."
+  },
+  {
+    "category": "Planning Process",
+    "question": "How does the concierge actually work?",
+    "answer": "Once you sign up for Signature or Bespoke, you get one dedicated concierge as your single point of contact. They manage vendor communication, timelines, and check-ins, so you're not chasing six different vendors yourself."
+  },
+  {
+    "category": "Planning Process",
+    "question": "How far in advance should we sign up?",
+    "answer": "Ideally 6 to 12 months before the wedding date, so we have the best vendor availability, but we've successfully planned weddings on shorter timelines too, so don't rule it out if you're closer to the date."
+  },
+  {
+    "category": "Trust",
+    "question": "What happens if a vendor cancels on us last minute?",
+    "answer": "Every vendor category has backup options in our network, and your concierge handles finding and briefing a replacement, so it's not on you to scramble."
+  },
+  {
+    "category": "Coverage",
+    "question": "Do you only work in one city?",
+    "answer": "We currently operate across major Indian cities and also support destination weddings on request. Just let your concierge know the location during your first call."
+  },
+  {
+    "category": "Cancellation",
+    "question": "What if we postpone or cancel the wedding?",
+    "answer": "You can reschedule your package to the new date at no extra cost. If you need to cancel entirely, unused concierge fees from the Signature package are refunded on a pro-rated basis within the first 30 days."
+  },
+  {
+    "category": "Customization",
+    "question": "Can you handle specific regional or religious traditions, like South Indian, Punjabi, or Bengali weddings?",
+    "answer": "Yes, our vendors are tagged by regional and cultural specialization, so your shortlist is matched to your specific traditions, not a generic one-size-fits-all list."
+  },
+  {
+    "category": "Support",
+    "question": "Is there an actual human I can talk to, or is it all AI?",
+    "answer": "Both. The AI assistant is there for instant answers any time of day, and Signature and Bespoke couples also get a dedicated human concierge for anything that needs a real person."
+  },
+  {
+    "category": "Vendors",
+    "question": "Do you help with wedding jewelry too?",
+    "answer": "Yes, jewelry is one of our vendor categories alongside photography, catering, decor, and venues, so it's coordinated through the same concierge instead of being one more vendor you manage separately."
+  }
+]

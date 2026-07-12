@@ -1,0 +1,106 @@
+{
+  "company_name": "PlannerAI",
+  "tagline": "Your dream Bollywood wedding, planned right.",
+  "founded_year": 2023,
+  "headquarters": "Mumbai, India (serving couples across India)",
+  "mission": "We help engaged couples plan their big fat Indian wedding stress-free, by connecting them with vetted vendors and a dedicated concierge who handles the coordination, so couples can enjoy their big day instead of chasing photographers and caterers.",
+  "target_customers": [
+    "Engaged couples planning a Bollywood-style wedding",
+    "NRI couples planning a wedding in India from abroad",
+    "Couples who want multiple vendors (photography, catering, decor, jewelry) coordinated in one place",
+    "Families who want a single point of contact instead of juggling many vendors"
+  ],
+  "services": [
+    {
+      "name": "Vendor Matchmaking",
+      "description": "A curated, vetted network of wedding vendors, photographers, caterers, decorators, jewelry designers, venues, choreographers, and makeup artists, matched to the couple's style, budget, and city.",
+      "key_features": [
+        "Vendors background-checked and portfolio-reviewed before joining the network",
+        "Shortlists tailored to budget, region, and religious/cultural traditions",
+        "Side-by-side quote comparison, no hidden vendor commissions"
+      ]
+    },
+    {
+      "name": "Wedding Concierge",
+      "description": "A dedicated human concierge who manages vendor communication, timelines, and on-the-ground coordination so the couple has one point of contact for the entire wedding.",
+      "key_features": [
+        "Single point of contact across every vendor category",
+        "Timeline and checklist management from booking to wedding day",
+        "On-ground execution support on the wedding day itself"
+      ]
+    },
+    {
+      "name": "AI Wedding Planner Assistant",
+      "description": "A 24/7 AI chat and voice assistant for instant planning questions, budget tracking, checklist reminders, and vendor recommendations between concierge check-ins.",
+      "key_features": [
+        "Available anytime via chat, WhatsApp, or voice",
+        "Tracks budget against bookings automatically",
+        "Escalates to the human concierge whenever a question needs a real person"
+      ]
+    },
+    {
+      "name": "Marketplace and Booking",
+      "description": "In-app vendor discovery, quote comparison, and booking, so couples never have to chase vendors over WhatsApp and email separately.",
+      "key_features": [
+        "Browse vetted vendors by category, city, and budget",
+        "Request and compare quotes in one place",
+        "Book and track payments through the platform"
+      ]
+    }
+  ],
+  "pricing": [
+    {
+      "plan_name": "Essentials",
+      "price_display": "Free",
+      "best_for": "Couples who want to browse vetted vendors and use the AI planning assistant on their own",
+      "features": [
+        "Access to the vetted vendor marketplace",
+        "AI Wedding Planner Assistant (chat)",
+        "Budget tracker and checklist tools",
+        "Self-serve, no concierge included"
+      ]
+    },
+    {
+      "plan_name": "Signature",
+      "price_display": "Rs. 25,000 one-time package fee",
+      "best_for": "Couples who want a dedicated concierge to coordinate the core vendor categories for them",
+      "features": [
+        "Dedicated wedding concierge",
+        "Coordination across up to 6 vendor categories",
+        "Vendor negotiation and quote comparison handled for you",
+        "AI assistant plus WhatsApp voice support",
+        "Priority vendor shortlisting"
+      ]
+    },
+    {
+      "plan_name": "Bespoke",
+      "price_display": "Custom pricing, based on wedding scale",
+      "best_for": "Multi-day, large-scale, or destination Bollywood weddings wanting full white-glove planning",
+      "features": [
+        "Unlimited vendor categories coordinated end-to-end",
+        "On-ground execution team for every wedding-day event",
+        "Access to PlannerAI's premium and exclusive vendor tier",
+        "Dedicated senior concierge and backup vendor guarantees"
+      ]
+    }
+  ],
+  "differentiators": [
+    "Vendors are vetted specifically for Bollywood and big Indian weddings, not a generic vendor directory",
+    "One point of contact (the concierge) instead of juggling a dozen vendors separately",
+    "AI assistant plus human concierge combined: instant answers with real human backup",
+    "Transparent quotes, no hidden vendor commissions baked into the price"
+  ],
+  "onboarding": {
+    "typical_setup_time": "Initial vendor shortlist ready within 3-5 days of the first consultation call",
+    "what_is_needed_from_customer": [
+      "Wedding date and city (or cities, for multi-city weddings)",
+      "Approximate guest count and budget range",
+      "Any vendor categories already booked, so we don't duplicate"
+    ]
+  },
+  "meeting_types_offered": [
+    "20-minute free planning consultation",
+    "45-minute vendor shortlisting session (Signature/Bespoke)",
+    "Full planning kickoff call (Bespoke only)"
+  ]
+}
